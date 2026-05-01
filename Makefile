@@ -1,7 +1,7 @@
 apply:
 	git pull
 	terraform init
-	terraform apply -auto-approve
+	terraform apply
 
 destroy:
 	git pull
