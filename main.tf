@@ -10,12 +10,12 @@ resource "aws_instance" "instance" {
 }
 
 resource "aws_route53_record" "frontend" {
-  count = 5
+  for_each = var.components
   zone_id = "Z02346282FFZR4IVNTZCB"
-  name    = "${var.components[count.index]}-dev"
+  name    = "${each.key}-dev"
   type    = "A"
   ttl     = 30
-  records  = [aws_instance.instance[count.index].private_ip]
+  records  = [aws_instance.instance[each.key].private_ip]
 }
 
 variable "components" {
